@@ -1,14 +1,22 @@
 const {chromium}=require('playwright-core')
 ;(async()=>{
-const browser=await chromium.launch({channel:'chrome',headless:true})
+const server=require('node:http').createServer((req,res)=>{
+ if(!/^\/output\/pdf\/Novoseltsev-(RU|EN)\.pdf$/.test(req.url))return res.writeHead(404).end()
+ res.setHeader('Content-Type','application/pdf')
+ res.end(require('node:fs').readFileSync('.'+req.url))
+})
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+const url='http://127.0.0.1:'+server.address().port
+const browser=await chromium.launch({channel:'chrome',headless:true,downloadsPath:require('node:path').resolve('review/downloads')})
 try {
 for(const [width,country] of [[1366,'RU'],[390,'US'],[320,'RU'],[768,'RU']]){
- const page=await browser.newPage({viewport:{width,height:980},locale:country==='RU'?'en-US':'ru-RU'})
- await page.route('http://localhost:8765/**',route=>{
+ const page=await browser.newPage({acceptDownloads:true,viewport:{width,height:980},locale:country==='RU'?'en-US':'ru-RU'})
+ await page.route(url+'/**',route=>{
  const path=new URL(route.request().url()).pathname
+ if(path.endsWith('.pdf'))return route.continue()
  return path==='/api/region'?route.fulfill({json:{country}}):route.fulfill({path:path==='/'?'index.html':path.slice(1)})
  })
- await page.goto('http://localhost:8765/')
+ await page.goto(url+'/')
  await page.evaluate(()=>document.fonts.ready)
  await page.waitForTimeout(200)
  console.log(width,await page.evaluate(()=>[document.documentElement.lang,document.body.scrollWidth,document.querySelector('h1').offsetHeight]))
@@ -46,9 +54,17 @@ for(const [width,country] of [[1366,'RU'],[390,'US'],[320,'RU'],[768,'RU']]){
      await page.locator('#skills').screenshot({path:'review/skills'+width+'.png',animations:'disabled'})
    }
  }
- await page.click('[data-lang=en]')
+ for(const lang of ['ru','en']){
+   await page.click('[data-lang='+lang+']')
+   const [file]=await Promise.all([page.waitForEvent('download',{timeout:5000}),page.locator('.resume:visible').click()])
+   const name='Novoseltsev-'+lang.toUpperCase()+'.pdf'
+   const fs=require('node:fs')
+   if(file.suggestedFilename()!==name||!fs.readFileSync(await file.path()).equals(fs.readFileSync('output/pdf/'+name)))throw Error(name)
+ }
  await page.reload()
  if(await page.locator('html').getAttribute('lang')!=='en')throw Error('locale')
 }
-}finally{await browser.close()}
+}finally{await browser.close();server.close()}
 })()
+
+

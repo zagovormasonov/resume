@@ -26,7 +26,10 @@ p{font-size:17px;font-weight:400;line-height:1.57;color:#555;letter-spacing:-.01
 .actions a{height:52px;padding:0 23px;border-radius:30px;gap:12px;font-weight:550;letter-spacing:-.02em}
 .primary{color:white;background:#171717}
 .primary:hover{background:#de4919;color:white}
-.email{border:1px solid #d6d6d6}
+.email,.resume{border:1px solid #d6d6d6}
+.actions{flex-wrap:wrap}
+@media(min-width:681px) and (max-width:1160px){.actions{max-width:54vw}}
+@media(max-width:680px){.actions .resume{justify-content:center;width:100%}.actions .primary{flex-grow:1;justify-content:center}}
 .portrait{position:absolute;width:32%;height:auto;right:3%;border-radius:24px}
 section+section{border-top:1px solid #dfdfdf;padding:46px 0 62px}
 .row,.meta{justify-content:space-between}
