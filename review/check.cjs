@@ -13,6 +13,8 @@ for(const [width,country] of [[1366,'RU'],[390,'US'],[320,'RU'],[768,'RU']]){
  await page.waitForTimeout(200)
  console.log(width,await page.evaluate(()=>[document.documentElement.lang,document.body.scrollWidth,document.querySelector('h1').offsetHeight]))
  const skills=await page.locator('#skills').innerText()
+ const order=await page.locator('.grid article h3').allInnerTexts()
+ if(order.join('|')!==(country==='RU'?'СБИС|idenself|Литегра':'SBIS|idenself|Litegra'))throw Error(order.join(', '))
  const idenself=await page.locator('article:has(.violet)').innerText()
  if(!idenself.includes('2024 — 2026')||!idenself.includes(country==='RU'?'Параллельно с основной работой':'side project alongside my main job'))throw Error(idenself)
  const design=await page.locator('.litegra').innerText()
