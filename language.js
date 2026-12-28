@@ -2,7 +2,7 @@ let chosen
 try { chosen = localStorage.getItem('language') } catch {}
 function setLanguage(lang) {
   document.documentElement.lang = lang
-  document.title = (lang === 'ru' ? 'Александр Новосельцев' : 'Alexander Novoseltsev') + ' — AI Developer & AI Product Manager'
+  document.title = (lang === 'ru' ? 'Александр Новосельцев' : 'Alexander Novoseltsev') + ' — AI Developer'
   document.querySelectorAll('[data-lang]').forEach(button => {
     button.setAttribute('aria-pressed', button.dataset.lang === lang)
   })

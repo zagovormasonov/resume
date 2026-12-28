@@ -21,6 +21,7 @@ for(const [width,country] of [[1366,'RU'],[390,'US'],[320,'RU'],[768,'RU']]){
  await page.waitForTimeout(200)
  console.log(width,await page.evaluate(()=>[document.documentElement.lang,document.body.scrollWidth,document.querySelector('h1').offsetHeight]))
  const skills=await page.locator('#skills').innerText()
+ if(await page.locator('h1').innerText()!=='AI Developer.'||!(await page.title()).endsWith(' — AI Developer'))throw Error('Role')
  const order=await page.locator('.grid article h3').allInnerTexts()
  if(order.join('|')!==(country==='RU'?'СБИС|idenself|Литегра':'SBIS|idenself|Litegra'))throw Error(order.join(', '))
  const idenself=await page.locator('article:has(.violet)').innerText()

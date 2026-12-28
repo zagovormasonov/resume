@@ -14,7 +14,7 @@ const {pathToFileURL}=require('node:url')
         get('header').after(get('.links'))
         get('.intro').append(get('.work-info'))
         get('header').replaceWith(get('.brand span:lang('+document.documentElement.lang+')'))
-        get('h1').textContent='AI Developer / AI Product Manager'
+        get('h1 i').remove()
         for(const article of document.querySelectorAll('article')){
           const role=article.querySelector('h4')
           const company=article.querySelector('h3')
