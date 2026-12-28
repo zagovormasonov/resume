@@ -60,6 +60,8 @@ ul{list-style:none;padding:0;display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 
 li{display:flex;align-items:center;gap:8px;background:#f5f5f5;border-radius:24px;padding:12px 19px}
 li svg{color:#e54e1e;flex:none}
 #contact{position:relative}
+.work-info{margin-top:18px}
+.work-info p+p{margin-top:5px}
 .links{margin-top:26px;gap:34px;font-size:21px}
 .links a,.back{gap:8px}
 .back{position:absolute;right:0;bottom:64px}

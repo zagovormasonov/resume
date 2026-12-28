@@ -12,6 +12,7 @@ const {pathToFileURL}=require('node:url')
       await page.evaluate(()=>{
         const get=s=>document.querySelector(s)
         get('header').after(get('.links'))
+        get('.intro').append(get('.work-info'))
         get('header').replaceWith(get('.brand span:lang('+document.documentElement.lang+')'))
         get('h1').textContent='AI Developer / AI Product Manager'
         for(const article of document.querySelectorAll('article')){
@@ -34,12 +35,14 @@ const {pathToFileURL}=require('node:url')
         .links{position:absolute;top:82px;margin:0;gap:22px;font-size:15px;color:#444}
         .links svg,.actions,canvas,.external,.cover:not(a),#contact,ul,.row small{display:none}
         h1{font-size:21px;letter-spacing:-.04em;margin:6px 0 78px;color:#bf4319}
-        p,.hero p,article p,#skills p{font-size:15.5px;line-height:1.47;max-width:none;color:#303030;margin:10px 0 0}
+        p,.hero p,article p,#skills p{font-size:15px;line-height:1.42;max-width:none;color:#303030;margin:8px 0 0}
+        .work-info{margin-top:6px}
+        .hero .work-info p{margin:2px 0 0}
         .projects p+p{margin-top:5px}
         section+section{padding:16px 0 0;margin-top:20px}
         h2{font-size:24px;margin-bottom:12px}
         .grid,.litegra{display:block;margin:0}
-        article+article,article.litegra{margin-top:23px}
+        article+article,article.litegra{margin-top:18px}
         .meta{margin:0 0 6px}
         h3,h4,.blue h3{display:inline;font-size:17px;font-weight:640;letter-spacing:-.025em}
         a.cover{display:inline;background:none;padding:0;color:#bf4319}
